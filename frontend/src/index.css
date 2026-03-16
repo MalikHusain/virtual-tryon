@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary:    #0a0f0d;
+  --bg-secondary:  #111a15;
+  --bg-card:       #162019;
+  --bg-card-hover: #1c2b20;
+  --border:        #1f3326;
+  --border-hover:  #2d4f37;
+  --text-primary:  #e8f5ee;
+  --text-secondary:#9ab8a4;
+  --text-muted:    #5a7a64;
+  --accent:        #22c55e;
+  --accent-light:  #4ade80;
+  --accent-dark:   #16a34a;
+  --accent-glow:   rgba(34,197,94,0.25);
+  --accent-subtle: rgba(34,197,94,0.08);
+  --shimmer-1:     #162019;
+  --shimmer-2:     #1f3326;
+}
+
+.light {
+  --bg-primary:    #f0faf4;
+  --bg-secondary:  #e4f5eb;
+  --bg-card:       #ffffff;
+  --bg-card-hover: #f5fbf7;
+  --border:        #c8e6d0;
+  --border-hover:  #86c99a;
+  --text-primary:  #0d2b18;
+  --text-secondary:#2d6b42;
+  --text-muted:    #6aaa80;
+  --accent:        #16a34a;
+  --accent-light:  #22c55e;
+  --accent-dark:   #15803d;
+  --accent-glow:   rgba(22,163,74,0.2);
+  --accent-subtle: rgba(22,163,74,0.07);
+  --shimmer-1:     #e4f5eb;
+  --shimmer-2:     #c8e6d0;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 3px; }
+}
+
+@layer utilities {
+  .shimmer-bg {
+    background: linear-gradient(90deg, var(--shimmer-1) 25%, var(--shimmer-2) 50%, var(--shimmer-1) 75%);
+    background-size: 400px 100%;
+    animation: shimmer 1.8s infinite;
+  }
+  .glass {
+    background: rgba(10,15,13,0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: background 0.3s ease;
+  }
+  .light .glass {
+    background: rgba(240,250,244,0.88);
+  }
+  .gradient-accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .drop-zone-active {
+    border-color: var(--accent) !important;
+    background: var(--accent-subtle) !important;
+  }
+  .t-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    transition: background 0.3s ease, border-color 0.2s ease;
+  }
+  .t-card:hover { border-color: var(--border-hover); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    color: #fff;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn-primary:hover  { opacity: 0.88; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+    background: var(--accent-subtle);
+  }
+}
+
+@keyframes shimmer  { 0%{background-position:-400px 0} 100%{background-position:400px 0} }
+@keyframes fadeUp   { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
+@keyframes pulseGlow{ 0%,100%{box-shadow:0 0 16px var(--accent-glow)} 50%{box-shadow:0 0 36px var(--accent-glow)} }
+@keyframes spinSlow { to{transform:rotate(360deg)} }
+
+.animate-fade-up    { animation: fadeUp 0.5s ease forwards; }
+.animate-pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+.animate-spin-slow  { animation: spinSlow 3s linear infinite; }
